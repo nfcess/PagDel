@@ -1,0 +1,83 @@
+/* ============================================================
+   COLORES Y FUENTES (cambiás el look desde acá)
+   ============================================================ */
+:root{--ink:#000;--cream:#f4ead8;--champ:#e2c79a;--rose:#e9a7b4;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--script:"Pinyon Script","Snell Roundhand",cursive}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color-scheme:dark}
+body{background:var(--ink);color:var(--cream);font-family:var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--champ),var(--rose));z-index:10}
+
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+.cover{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:2rem;
+  background:radial-gradient(ellipse at 50% 42%,rgba(226,199,154,.16),transparent 62%),#000;overflow:hidden}
+.cover .small{font-style:italic;font-size:clamp(1.3rem,4vw,1.9rem);color:var(--champ)}
+.cover h1{font:400 clamp(4.6rem,22vw,11rem)/1.05 var(--script);color:var(--cream);margin:.1em 0 .15em;text-shadow:0 0 40px rgba(226,199,154,.35)}
+.cover .sub{font-style:italic;font-size:clamp(1.15rem,3.4vw,1.5rem);opacity:.8}
+.hint{position:absolute;bottom:2.2rem;left:50%;width:1px;height:56px;background:linear-gradient(var(--champ),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:translateX(-50%) scaleY(0);transform-origin:top}50%{transform:translateX(-50%) scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:translateX(-50%) scaleY(0);transform-origin:bottom}}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--champ);opacity:0;animation:tw var(--d) ease-in-out infinite var(--l)}
+@keyframes tw{50%{opacity:.8}}
+
+
+/* ============================================================
+   FOTOS A PANTALLA COMPLETA
+   ============================================================ */
+.photo{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:clamp(1.6rem,6vw,4.5rem)}
+.photo .bg{position:absolute;inset:0;z-index:0}
+.photo .bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos);display:block;transform:scale(1.12);transition:transform 3s cubic-bezier(.2,.7,.2,1)}
+.photo.in .bg img{transform:scale(1)}
+.photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.45) 36%,transparent 62%)}
+.photo.l::before,.photo.r::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.photo.l::before{background:linear-gradient(to right,rgba(0,0,0,.6),transparent 50%)}
+.photo.r::before{background:linear-gradient(to left,rgba(0,0,0,.6),transparent 50%)}
+.photo.l{justify-content:flex-start;text-align:left}
+.photo.r{justify-content:flex-end;text-align:right}
+.t{position:relative;z-index:2;max-width:16em;font-style:italic;font-weight:500;font-size:clamp(1.65rem,5.2vw,3rem);line-height:1.2;
+  text-shadow:0 2px 24px rgba(0,0,0,.7);opacity:0;transform:translateY(18px);transition:opacity 1.4s .5s,transform 1.4s .5s}
+.photo.in .t{opacity:1;transform:none}
+.t::before{content:"";display:block;width:34px;height:1px;background:var(--champ);margin-bottom:1rem}
+.r .t::before{margin-left:auto}
+
+
+/* ============================================================
+   FOTO 13: CAPTURA DE PANTALLA ENMARCADA
+   ============================================================ */
+.shot .bg img{filter:blur(28px) brightness(.45);transform:scale(1.25)}
+.shot.in .bg img{transform:scale(1.15)}
+.frame{position:absolute;z-index:1;top:7svh;left:50%;transform:translateX(-50%);height:58svh;aspect-ratio:591/1280;border-radius:26px;overflow:hidden;
+  border:1px solid rgba(226,199,154,.5);box-shadow:0 20px 70px rgba(0,0,0,.7)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:800px){.frame{top:50%;left:auto;right:12vw;height:80svh;transform:translateY(-50%)}}
+
+
+/* ============================================================
+   CONTADOR
+   ============================================================ */
+.count,.letter{position:relative;padding:clamp(5rem,14vw,9rem) 1.5rem;text-align:center}
+.count{background:radial-gradient(ellipse at 50% 50%,rgba(233,167,180,.1),transparent 65%),#000}
+.count h2,.letter h2{font:400 clamp(2.4rem,8vw,4rem)/1.1 var(--script);color:var(--champ);margin-bottom:.6rem}
+.count p{font-style:italic;opacity:.8;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 1rem;max-width:900px;margin:3rem auto 0}
+@media(min-width:800px){.grid{grid-template-columns:repeat(6,1fr)}}
+.grid b{display:block;font-weight:400;font-size:clamp(2.6rem,9vw,4.2rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--cream)}
+.grid span{display:block;margin-top:.5rem;font-style:italic;color:var(--champ);font-size:1.15rem}
+.count .since{margin-top:3rem}
+
+
+/* ============================================================
+   CARTA Y FINAL
+   ============================================================ */
+.letter article{max-width:34rem;margin:2.5rem auto 0;text-align:left;padding:clamp(1.6rem,5vw,3rem);border:1px solid rgba(226,199,154,.35);border-radius:6px;background:rgba(255,255,255,.025)}
+.letter article p{font-size:clamp(1.25rem,3.6vw,1.5rem);line-height:1.75;margin-bottom:1.3em;opacity:0;transform:translateY(12px);transition:opacity 1.2s,transform 1.2s}
+.letter article p.in{opacity:1;transform:none}
+.letter .sign{font:400 2.2rem/1.2 var(--script);color:var(--champ);text-align:right;margin:0}
+.fin{padding:5rem 1rem 7rem;text-align:center;font:400 clamp(3.2rem,14vw,6rem)/1 var(--script);color:var(--rose)}
+.fin small{display:block;margin-top:.8rem;font:italic 1.2rem var(--serif);color:var(--cream);opacity:.7}
+
+@media(prefers-reduced-motion:reduce){
+  .photo .bg img,.t,.letter article p{transition:none;transform:none}.t,.letter article p{opacity:1}.hint,.star{animation:none}}
